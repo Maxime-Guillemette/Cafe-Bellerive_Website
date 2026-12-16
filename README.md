@@ -1,4 +1,5 @@
 # Café Bellerive
+<img width="1142" height="490" alt="image" src="https://github.com/user-attachments/assets/11d2de4a-e92e-4c56-9ce9-4cebbf3ce696" />
 
 Site web d’un café fictif à Montréal, dans un thème de café d’antan.
 
@@ -10,20 +11,9 @@ Site web d’un café fictif à Montréal, dans un thème de café d’antan.
 - **Heures et adresse** : horaires, jour actuel en évidence et plan illustré
 - **Nous contacter** : formulaire en forme de carte postale
 
-## Utilisation
-
-Ouvrir `cafe-ruelle-verte.html` dans un navigateur. Aucune installation n’est nécessaire. Une connexion Internet sert à charger les polices Google Fonts.
-
 ## Technologies
 
-HTML, CSS et JavaScript, réunis dans un seul fichier.
-
-## Modifier le contenu
-
-Dans le script, à la fin du fichier :
-
-- `menu` : articles, prix et descriptions
-- `H` : heures d’ouverture, de dimanche à samedi
+HTML, CSS et JavaScript brut
 
 ## À savoir
 

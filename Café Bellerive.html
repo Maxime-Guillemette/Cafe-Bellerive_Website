@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café Bellerive</title>
+<meta name="claude:search" content="Site web d’un café fictif de Montréal, le Café Bellerive, avec accueil aux portes colorées, menu filtrable, horaires avec statut ouvert ou fermé, histoire et formulaire de contact.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9f0e8;--card:#fff;--ink:#14271f;--vert:#14513f;--bleu:#2a4bb5;--jaune:#f4b830;--rouge:#b63a2b;--sur:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1f19;--card:#182d25;--ink:#e9f0e8;--vert:#7fc7a6;--sur:#0f1f19}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1f19;--card:#182d25;--ink:#e9f0e8;--vert:#7fc7a6;--sur:#0f1f19}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:1.05rem/1.6 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:3px solid var(--vert);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.7rem 5vw}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1rem}
+.logo{font-size:1.45rem;font-weight:800;color:var(--vert);text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.logo svg{width:46px;height:46px;flex:none}
+main:has(#accueil.on){max-width:1350px}
+#accueil.on{display:grid;grid-template-columns:3fr 4fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:stretch}
+#accueil h1{font-size:clamp(2.5rem,5vw,4rem)}
+@media(max-width:760px){#accueil.on{grid-template-columns:1fr}}
+nav{display:flex;gap:.2rem;overflow-x:auto;max-width:100%}
+nav a{color:var(--ink);text-decoration:none;padding:.3rem .7rem;border-radius:99px;white-space:nowrap;transition:background .25s}
+nav a:hover{background:var(--card)}
+nav a[aria-current]{background:var(--vert);color:var(--sur)}
+main{max-width:1050px;margin:auto;padding:3rem 5vw;min-height:70vh}
+section{display:none}
+section.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+p{max-width:62ch}
+.statut{display:inline-block;margin:1.2rem 0;padding:.35rem 1rem;border-radius:99px;background:var(--card);font-weight:600}
+.statut::before{content:"●";color:var(--rouge);margin-right:.5rem}
+.statut.ouvert::before{color:#27a35a}
+.portes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.5vw,1rem);min-height:340px;perspective:900px}
+.porte{border-radius:999px 999px 0 0;background:#f8d98a;position:relative;text-decoration:none;border:6px solid var(--card)}
+.porte span{position:absolute;inset:0;border-radius:inherit;background:var(--c);transform-origin:left;transition:transform .6s cubic-bezier(.3,.8,.3,1);display:flex;align-items:flex-end;justify-content:center;padding-bottom:18%;color:#fff;font:800 clamp(1rem,1.8vw,1.35rem) "Bricolage Grotesque",sans-serif}
+.porte span::before{content:"";position:absolute;top:16%;left:22%;right:22%;height:28%;border-radius:99px 99px 6px 6px;border:4px solid #ffffff90}
+.porte span::after{content:"";position:absolute;right:12%;top:57%;width:10px;height:10px;border-radius:50%;background:#ffe9ae}
+.porte:hover span,.porte:focus-visible span{transform:rotateY(-38deg)}
+.filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+button,.btn{font:600 1rem Figtree,system-ui,sans-serif;cursor:pointer;border:2px solid var(--vert);background:none;color:var(--ink);padding:.5rem 1.1rem;border-radius:99px;transition:transform .2s,background .2s}
+button:hover{transform:translateY(-2px)}
+button[aria-pressed=true],.btn{background:var(--vert);color:var(--sur)}
+.liste{columns:2 320px;column-gap:3rem}
+.item{break-inside:avoid;display:grid;grid-template-columns:1fr auto;padding:.8rem 0;border-bottom:2px dotted var(--vert);animation:in .4s ease}
+.item b{font-size:1.15rem}
+.item small{grid-column:1/-1;opacity:.8}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;align-items:start}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+td{padding:.65rem 1rem}
+td+td{text-align:right}
+tr.auj{background:var(--jaune);color:#14271f;font-weight:600}
+.plan{height:300px;border-radius:16px;position:relative;background:repeating-linear-gradient(90deg,transparent 0 70px,var(--card) 70px 84px),repeating-linear-gradient(0deg,transparent 0 55px,var(--card) 55px 67px),#8fbf9f}
+.pin{position:absolute;top:42%;left:50%;transform:translateX(-50%);background:var(--rouge);color:#fff;padding:.3rem .9rem;border-radius:99px;white-space:nowrap;animation:saut 2s ease-in-out infinite}
+@keyframes saut{50%{margin-top:-10px}}
+label{display:block;font-weight:600;margin-bottom:.8rem}
+input,textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:10px;padding:.6rem}
+input:focus,textarea:focus{border-color:var(--bleu);outline:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+footer{background:#14513f;color:#fff;padding:2rem 5vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* thème café d’antan */
+:root{--bg:#f1e3c6;--card:#fbf3df;--ink:#2b1a14;--vert:#6e1f2b;--sur:#fbf3df}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#22140f;--card:#352019;--ink:#f1e3c6;--vert:#e0a85a;--sur:#22140f}}
+:root[data-theme=dark]{--bg:#22140f;--card:#352019;--ink:#f1e3c6;--vert:#e0a85a;--sur:#22140f}
+body{font-family:Karla,system-ui,sans-serif}
+h1,h2,h3,.logo,.porte span{font-family:"Young Serif",Georgia,serif;font-weight:400}
+#accueil h1{font-weight:400}
+header{border-bottom:6px double var(--vert)}
+footer{background:#4a141d;color:#fbf3df}
+#menu h2,#histoire h2,#visite h2,#contact h2{text-align:center}
+#menu{background:#24302b;color:#f4efe2;--ink:#f4efe2;--vert:#f0c96a;--sur:#24302b;border:14px solid #7a4a26;border-radius:8px;padding:2rem clamp(1rem,4vw,3rem);box-shadow:inset 0 0 60px #0008,0 12px 24px #0004}
+#menu h2,.item b,.item span{font-family:Caveat,cursive}
+.item b,.item span{font-size:1.6rem}
+#menu .filtres{justify-content:center}
+.item{border-bottom:2px dashed #f4efe255}
+table{width:100%;background:#4a141d;color:#fbf3df;border:4px double #f0c96a;border-radius:50% 50% 14px 14px/70px 70px 14px 14px;padding:2.5rem .8rem 1rem;border-collapse:separate;border-spacing:0;transform-origin:top center}
+#visite.on table{animation:balance 2.4s ease-out}
+@keyframes balance{0%{transform:rotate(4deg)}30%{transform:rotate(-3deg)}55%{transform:rotate(1.5deg)}80%{transform:rotate(-.5deg)}}
+td{font-family:"Young Serif",Georgia,serif}
+.plan{border:8px solid var(--card);outline:2px solid var(--vert);filter:sepia(.55);border-radius:4px}
+.plaque{background:#1d4e89;color:#fff;border:3px solid #fff;outline:4px solid #1d4e89;border-radius:6px;padding:1rem;margin:1.5rem 4px 0;text-align:center}
+#histoire.on{background:var(--card);max-width:720px;margin:auto;padding:clamp(1.5rem,5vw,3.5rem);border:2px solid var(--vert);outline:2px solid var(--vert);outline-offset:6px}
+#histoire p:first-of-type::first-letter{float:left;font:4.2rem/1 "Young Serif",Georgia,serif;margin-right:.5rem;color:var(--vert)}
+.postale{--ink:#2b1a14;--card:#fffaf0;--vert:#6e1f2b;--sur:#fbf3df;color:var(--ink);background:#fbf3df;gap:0;border:10px solid transparent;border-image:repeating-linear-gradient(45deg,#b63a2b 0 12px,#fbf3df 12px 20px,#1d4e89 20px 32px,#fbf3df 32px 40px) 10;transform:rotate(-.6deg);box-shadow:0 14px 28px #0003}
+.postale>*{padding:1.5rem}
+.postale>div{border-left:2px solid #2b1a1455}
+.postale>div::before{content:"MONTRÉAL\A POSTES";white-space:pre;float:right;border:3px dashed #6e1f2b;color:#6e1f2b;padding:1rem .5rem;text-align:center;font-size:.75rem;font-weight:700;transform:rotate(5deg)}
+.postale input,.postale textarea{border:0;border-bottom:2px solid #2b1a1466;border-radius:0;background:transparent}
+.postale input:focus,.postale textarea:focus{border-bottom-color:#1d4e89}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 46V20a18 18 0 0 1 36 0v26z" fill="#6e1f2b"/><path d="M15 27h16v5a8 8 0 0 1-16 0z" fill="#fff"/><path d="M31 28h2a3.5 3.5 0 0 1 0 7h-3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M19 23q-3-4 0-7M26 23q-3-4 0-7" fill="none" stroke="#f4b830" stroke-width="2.5" stroke-linecap="round"/><path d="M13 42h22" stroke="#f4b830" stroke-width="2.5" stroke-linecap="round"/></svg>Café Bellerive</a>
+<nav aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#menu">Menu</a><a href="#histoire">Notre histoire</a><a href="#visite">Heures et adresse</a><a href="#contact">Nous contacter</a></nav>
+</header>
+<main>
+<section id="accueil">
+<div>
+<h1>Le café au fond de la ruelle.</h1>
+<p>Espresso torréfié à Montréal, viennoiseries du matin et une terrasse sous la vigne. Poussez une porte.</p>
+<div class="statut"></div>
+</div>
+<div class="portes">
+<a class="porte" href="#menu" style="--c:#2a4bb5"><span>Menu</span></a>
+<a class="porte" href="#visite" style="--c:#b63a2b"><span>Visite</span></a>
+<a class="porte" href="#contact" style="--c:#14513f"><span>Contact</span></a>
+</div>
+</section>
+<section id="menu">
+<h2>Menu</h2>
+<div class="filtres"></div>
+<div class="liste"></div>
+<p style="margin-top:1.5rem">Lait d’avoine sans supplément. Informez-nous de vos allergies avant de commander.</p>
+</section>
+<section id="histoire">
+<h2>Née entre deux cours arrière</h2>
+<p>En 2019, des voisins ont verdi leur ruelle : bacs de tomates, vigne sur les hangars, chaises dépareillées. Il ne manquait que le café. Nous avons ouvert la porte d’un ancien dépanneur, et elle donne encore sur les jardins.</p>
+<p style="margin-top:1rem">Nous travaillons avec des torréfacteurs et des boulangers d’ici, et le marc de café retourne au compost du quartier.</p>
+</section>
+<section id="visite">
+<h2>Heures et adresse</h2>
+<div class="statut"></div>
+<div class="duo">
+<table></table>
+<div><div class="plan" role="img" aria-label="Plan illustré du quartier"><div class="pin">Café Bellerive</div></div>
+<p class="plaque"><b>1234, rue de la Ruelle-Verte</b><br>Montréal (Québec) H2X 0X0<br>Adresse fictive. Entrée par la ruelle, porte bleue.</p></div>
+</div>
+</section>
+<section id="contact">
+<h2>Nous contacter</h2>
+<div class="duo postale">
+<form>
+<label>Nom<input name="nom" required autocomplete="name"></label>
+<label>Courriel<input type="email" name="courriel" required autocomplete="email"></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label>
+<button class="btn">Envoyer le message</button>
+<p role="status" id="retour"></p>
+</form>
+<div><p><b>Téléphone</b><br>514 555-0142</p><p style="margin-top:1rem"><b>Courriel</b><br>bonjour@cafebellerive.example</p><p style="margin-top:1rem">Pour réserver la terrasse ou commander pour un groupe, écrivez-nous au moins trois jours à l’avance.</p></div>
+</div>
+</section>
+</main>
+<footer>Café Bellerive, Montréal. Établissement fictif.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const menu=[["Cafés","Espresso","3,25 $","Court et chocolaté"],["Cafés","Allongé","3,75 $",""],["Cafés","Latté","5,25 $","Chaud ou glacé"],["Cafés","Latté érable","6,00 $","Sirop du Québec"],["Autres boissons","Chai maison","5,50 $",""],["Autres boissons","Limonade à la lavande","5,00 $",""],["Autres boissons","Chocolat chaud","5,25 $","Chocolat noir"],["Boulangerie","Croissant au beurre","4,00 $",""],["Boulangerie","Brioche à la cannelle","5,00 $",""],["Boulangerie","Biscuit avoine et chocolat","3,50 $",""],["Lunch","Bagel saumon fumé","12,50 $","Bagel de Montréal, câpres, fromage à la crème"],["Lunch","Grilled cheese au cheddar","11,00 $","Pommes et oignons caramélisés"],["Lunch","Soupe du jour","8,00 $","Avec pain"]];
+function filtrer(c){$(".liste").innerHTML=menu.filter(m=>c=="Tout"||m[0]==c).map(m=>`<div class="item"><b>${m[1]}</b><span>${m[2]}</span><small>${m[3]}</small></div>`).join("");$$(".filtres button").forEach(b=>b.setAttribute("aria-pressed",b.textContent==c))}
+["Tout",...new Set(menu.map(m=>m[0]))].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>filtrer(c);$(".filtres").append(b)});filtrer("Tout");
+const H=[[8,17],[7,18],[7,18],[7,18],[7,20],[7,20],[8,18]],J=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+function heures(){const d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Toronto"})),j=d.getDay(),h=d.getHours()+d.getMinutes()/60,o=h>=H[j][0]&&h<H[j][1];
+$("table").innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i==j?"auj":""}"><td>${J[i]}</td><td>${H[i][0]} h à ${H[i][1]} h</td></tr>`).join("");
+const t=o?`Ouvert jusqu’à ${H[j][1]} h`:h<H[j][0]?`Fermé, ouvre à ${H[j][0]} h`:`Fermé, ouvre demain à ${H[(j+1)%7][0]} h`;
+$$(".statut").forEach(e=>{e.textContent=t;e.classList.toggle("ouvert",o)})}
+heures();setInterval(heures,60000);
+function route(){const id=$("section"+(/^#[a-z]+$/.test(location.hash)?location.hash:"#accueil"))?location.hash.slice(1)||"accueil":"accueil";$$("section").forEach(s=>s.classList.toggle("on",s.id==id));$$("nav a").forEach(a=>a.hash=="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+$("form").onsubmit=e=>{e.preventDefault();e.target.reset();$("#retour").textContent="Démonstration : le formulaire fonctionne, mais aucun message n’est envoyé."};
+</script>
+</body>
+</html>

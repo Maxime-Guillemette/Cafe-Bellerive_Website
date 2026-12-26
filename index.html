@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Café Bellerive</title>
-<meta name="claude:search" content="Site web d’un café fictif de Montréal, le Café Bellerive, avec accueil aux portes colorées, menu filtrable, horaires avec statut ouvert ou fermé, histoire et formulaire de contact.">
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Site web d’un café fictif de Montréal, le Café Bellerive, avec accueil aux portes photo, menu filtrable, horaires avec statut ouvert ou fermé, histoire et formulaire de contact.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Karla:wght@400;700&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#e9f0e8;--card:#fff;--ink:#14271f;--vert:#14513f;--bleu:#2a4bb5;--jaune:#f4b830;--rouge:#b63a2b;--sur:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1f19;--card:#182d25;--ink:#e9f0e8;--vert:#7fc7a6;--sur:#0f1f19}}
@@ -19,11 +19,14 @@ h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-heigh
 h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800}
 h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1rem}
 .logo{font-size:1.45rem;font-weight:800;color:var(--vert);text-decoration:none;display:flex;align-items:center;gap:.6rem}
-.logo svg{width:46px;height:46px;flex:none}
-main:has(#accueil.on){max-width:1350px}
-#accueil.on{display:grid;grid-template-columns:3fr 4fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:stretch}
+/* Logo photo ronde */
+.logo img{width:46px;height:46px;object-fit:cover;border-radius:50%;border:2px solid var(--vert);flex:none}
+/* Accueil pleine hauteur */
+main:has(#accueil.on){max-width:1350px;padding-block:1.5rem;min-height:calc(100svh - 82px);display:flex;flex-direction:column}
+#accueil.on{flex:1;display:grid;grid-template-columns:3fr 4fr;grid-template-rows:1fr auto;gap:clamp(1.5rem,3vw,2.5rem);align-items:center}
+#accueil .portes{height:100%;min-height:420px}
 #accueil h1{font-size:clamp(2.5rem,5vw,4rem)}
-@media(max-width:760px){#accueil.on{grid-template-columns:1fr}}
+@media(max-width:760px){#accueil.on{grid-template-columns:1fr;grid-template-rows:auto}#accueil .portes{min-height:280px}}
 nav{display:flex;gap:.2rem;overflow-x:auto;max-width:100%}
 nav a{color:var(--ink);text-decoration:none;padding:.3rem .7rem;border-radius:99px;white-space:nowrap;transition:background .25s}
 nav a:hover{background:var(--card)}
@@ -36,12 +39,15 @@ p{max-width:62ch}
 .statut{display:inline-block;margin:1.2rem 0;padding:.35rem 1rem;border-radius:99px;background:var(--card);font-weight:600}
 .statut::before{content:"●";color:var(--rouge);margin-right:.5rem}
 .statut.ouvert::before{color:#27a35a}
-.portes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.5vw,1rem);min-height:340px;perspective:900px}
-.porte{border-radius:999px 999px 0 0;background:#f8d98a;position:relative;text-decoration:none;border:6px solid var(--card)}
-.porte span{position:absolute;inset:0;border-radius:inherit;background:var(--c);transform-origin:left;transition:transform .6s cubic-bezier(.3,.8,.3,1);display:flex;align-items:flex-end;justify-content:center;padding-bottom:18%;color:#fff;font:800 clamp(1rem,1.8vw,1.35rem) "Bricolage Grotesque",sans-serif}
-.porte span::before{content:"";position:absolute;top:16%;left:22%;right:22%;height:28%;border-radius:99px 99px 6px 6px;border:4px solid #ffffff90}
-.porte span::after{content:"";position:absolute;right:12%;top:57%;width:10px;height:10px;border-radius:50%;background:#ffe9ae}
-.porte:hover span,.porte:focus-visible span{transform:rotateY(-38deg)}
+
+/* Portes remplacées par des photos */
+.portes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.5vw,1rem);min-height:360px}
+.porte{border-radius:999px 999px 12px 12px;position:relative;text-decoration:none;border:6px solid var(--card);overflow:hidden;box-shadow:0 8px 20px #0002;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18%}
+.porte::before{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.1) 100%);transition:background .4s ease}
+.porte:hover::before,.porte:focus-visible::before{background:linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.05) 100%)}
+.porte span{position:relative;z-index:2;color:#fff;font:800 clamp(1.1rem,2vw,1.5rem) "Young Serif",Georgia,serif;text-shadow:0 2px 6px rgba(0,0,0,0.6);transition:transform .4s cubic-bezier(.3,.8,.3,1)}
+.porte:hover span,.porte:focus-visible span{transform:translateY(-8px) scale(1.08)}
+
 .filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
 button,.btn{font:600 1rem Figtree,system-ui,sans-serif;cursor:pointer;border:2px solid var(--vert);background:none;color:var(--ink);padding:.5rem 1.1rem;border-radius:99px;transition:transform .2s,background .2s}
 button:hover{transform:translateY(-2px)}
@@ -55,9 +61,6 @@ table{width:100%;border-collapse:collapse;background:var(--card);border-radius:1
 td{padding:.65rem 1rem}
 td+td{text-align:right}
 tr.auj{background:var(--jaune);color:#14271f;font-weight:600}
-.plan{height:300px;border-radius:16px;position:relative;background:repeating-linear-gradient(90deg,transparent 0 70px,var(--card) 70px 84px),repeating-linear-gradient(0deg,transparent 0 55px,var(--card) 55px 67px),#8fbf9f}
-.pin{position:absolute;top:42%;left:50%;transform:translateX(-50%);background:var(--rouge);color:#fff;padding:.3rem .9rem;border-radius:99px;white-space:nowrap;animation:saut 2s ease-in-out infinite}
-@keyframes saut{50%{margin-top:-10px}}
 label{display:block;font-weight:600;margin-bottom:.8rem}
 input,textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:10px;padding:.6rem}
 input:focus,textarea:focus{border-color:var(--bleu);outline:none}
@@ -65,11 +68,12 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
 footer{background:#14513f;color:#fff;padding:2rem 5vw}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 /* thème café d’antan */
 :root{--bg:#f1e3c6;--card:#fbf3df;--ink:#2b1a14;--vert:#6e1f2b;--sur:#fbf3df}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#22140f;--card:#352019;--ink:#f1e3c6;--vert:#e0a85a;--sur:#22140f}}
 :root[data-theme=dark]{--bg:#22140f;--card:#352019;--ink:#f1e3c6;--vert:#e0a85a;--sur:#22140f}
-body{font-family:Karla,system-ui,sans-serif}
+body{font-family:Karla,system-ui,sans-serif;background-image:url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?fm=jpg&q=40&w=1600&auto=format&fit=crop');background-attachment:fixed;background-size:cover;background-blend-mode:soft-light}
 h1,h2,h3,.logo,.porte span{font-family:"Young Serif",Georgia,serif;font-weight:400}
 #accueil h1{font-weight:400}
 header{border-bottom:6px double var(--vert)}
@@ -84,7 +88,6 @@ table{width:100%;background:#4a141d;color:#fbf3df;border:4px double #f0c96a;bord
 #visite.on table{animation:balance 2.4s ease-out}
 @keyframes balance{0%{transform:rotate(4deg)}30%{transform:rotate(-3deg)}55%{transform:rotate(1.5deg)}80%{transform:rotate(-.5deg)}}
 td{font-family:"Young Serif",Georgia,serif}
-.plan{border:8px solid var(--card);outline:2px solid var(--vert);filter:sepia(.55);border-radius:4px}
 .plaque{background:#1d4e89;color:#fff;border:3px solid #fff;outline:4px solid #1d4e89;border-radius:6px;padding:1rem;margin:1.5rem 4px 0;text-align:center}
 #histoire.on{background:var(--card);max-width:720px;margin:auto;padding:clamp(1.5rem,5vw,3.5rem);border:2px solid var(--vert);outline:2px solid var(--vert);outline-offset:6px}
 #histoire p:first-of-type::first-letter{float:left;font:4.2rem/1 "Young Serif",Georgia,serif;margin-right:.5rem;color:var(--vert)}
@@ -94,11 +97,17 @@ td{font-family:"Young Serif",Georgia,serif}
 .postale>div::before{content:"MONTRÉAL\A POSTES";white-space:pre;float:right;border:3px dashed #6e1f2b;color:#6e1f2b;padding:1rem .5rem;text-align:center;font-size:.75rem;font-weight:700;transform:rotate(5deg)}
 .postale input,.postale textarea{border:0;border-bottom:2px solid #2b1a1466;border-radius:0;background:transparent}
 .postale input:focus,.postale textarea:focus{border-bottom-color:#1d4e89}
+.photo{margin:0;position:relative;overflow:hidden;border-radius:6px;aspect-ratio:4/3;background:linear-gradient(135deg,#6e1f2b,#b8863b)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.photo:hover img{transform:scale(1.06)}
+.photo figcaption{position:absolute;inset:auto 0 0;padding:.5rem .9rem;background:linear-gradient(transparent,#000a);color:#fff;font-size:.9rem}
+.galerie{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.large{aspect-ratio:16/9;margin-bottom:1.5rem}
 </style>
 </head>
 <body>
 <header>
-<a class="logo" href="#accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 46V20a18 18 0 0 1 36 0v26z" fill="#6e1f2b"/><path d="M15 27h16v5a8 8 0 0 1-16 0z" fill="#fff"/><path d="M31 28h2a3.5 3.5 0 0 1 0 7h-3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M19 23q-3-4 0-7M26 23q-3-4 0-7" fill="none" stroke="#f4b830" stroke-width="2.5" stroke-linecap="round"/><path d="M13 42h22" stroke="#f4b830" stroke-width="2.5" stroke-linecap="round"/></svg>Café Bellerive</a>
+<a class="logo" href="#accueil"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?fm=jpg&q=80&w=200&auto=format&fit=crop" alt="Logo Café Bellerive">Café Bellerive</a>
 <nav aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#menu">Menu</a><a href="#histoire">Notre histoire</a><a href="#visite">Heures et adresse</a><a href="#contact">Nous contacter</a></nav>
 </header>
 <main>
@@ -109,18 +118,25 @@ td{font-family:"Young Serif",Georgia,serif}
 <div class="statut"></div>
 </div>
 <div class="portes">
-<a class="porte" href="#menu" style="--c:#2a4bb5"><span>Menu</span></a>
-<a class="porte" href="#visite" style="--c:#b63a2b"><span>Visite</span></a>
-<a class="porte" href="#contact" style="--c:#14513f"><span>Contact</span></a>
+<a class="porte" href="#menu" style="background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?fm=jpg&q=80&w=600&auto=format&fit=crop')"><span>Menu</span></a>
+<a class="porte" href="#visite" style="background-image:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?fm=jpg&q=80&w=600&auto=format&fit=crop')"><span>Visite</span></a>
+<a class="porte" href="#contact" style="background-image:url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?fm=jpg&q=80&w=600&auto=format&fit=crop')"><span>Contact</span></a>
+</div>
+<div class="galerie">
+  <figure class="photo"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?fm=jpg&q=70&w=1200&auto=format&fit=crop" referrerpolicy="no-referrer" alt="Espresso du matin" loading="lazy"><figcaption>Espresso du matin</figcaption></figure>
+  <figure class="photo"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?fm=jpg&q=70&w=1200&auto=format&fit=crop" referrerpolicy="no-referrer" alt="Nos viennoiseries" loading="lazy"><figcaption>Nos viennoiseries</figcaption></figure>
+  <figure class="photo"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?fm=jpg&q=70&w=1200&auto=format&fit=crop" referrerpolicy="no-referrer" alt="La terrasse" loading="lazy"><figcaption>La terrasse</figcaption></figure>
 </div>
 </section>
 <section id="menu">
 <h2>Menu</h2>
+<figure class="photo" style="aspect-ratio:21/8;margin-bottom:1.5rem"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?fm=jpg&q=70&w=1200&auto=format&fit=crop" referrerpolicy="no-referrer" alt="Fait maison, chaque jour" loading="lazy"><figcaption>Fait maison, chaque jour</figcaption></figure>
 <div class="filtres"></div>
 <div class="liste"></div>
 <p style="margin-top:1.5rem">Lait d’avoine sans supplément. Informez-nous de vos allergies avant de commander.</p>
 </section>
 <section id="histoire">
+<figure class="photo" style="aspect-ratio:16/9;margin-bottom:1.5rem"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?fm=jpg&q=70&w=1200&auto=format&fit=crop" referrerpolicy="no-referrer" alt="Le café, côté ruelle" loading="lazy"><figcaption>Le café, côté ruelle</figcaption></figure>
 <h2>Née entre deux cours arrière</h2>
 <p>En 2019, des voisins ont verdi leur ruelle : bacs de tomates, vigne sur les hangars, chaises dépareillées. Il ne manquait que le café. Nous avons ouvert la porte d’un ancien dépanneur, et elle donne encore sur les jardins.</p>
 <p style="margin-top:1rem">Nous travaillons avec des torréfacteurs et des boulangers d’ici, et le marc de café retourne au compost du quartier.</p>
@@ -145,11 +161,11 @@ td{font-family:"Young Serif",Georgia,serif}
 <button class="btn">Envoyer le message</button>
 <p role="status" id="retour"></p>
 </form>
-<div><p><b>Téléphone</b><br>514 555-0142</p><p style="margin-top:1rem"><b>Courriel</b><br>bonjour@cafebellerive.example</p><p style="margin-top:1rem">Pour réserver la terrasse ou commander pour un groupe, écrivez-nous au moins trois jours à l’avance.</p></div>
+<div><figure class="photo" style="margin-bottom:1rem"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?fm=jpg&q=70&w=1200&auto=format&fit=crop" referrerpolicy="no-referrer" alt="Passez nous voir" loading="lazy"><figcaption>Passez nous voir</figcaption></figure><p><b>Téléphone</b><br>514 555-0142</p><p style="margin-top:1rem"><b>Courriel</b><br>bonjour@cafebellerive.example</p><p style="margin-top:1rem">Pour réserver la terrasse ou commander pour un groupe, écrivez-nous au moins trois jours à l’avance.</p></div>
 </div>
 </section>
 </main>
-<footer>Café Bellerive, Montréal. Établissement fictif.</footer>
+<footer>Café Bellerive, Montréal. Établissement fictif.<br><small>Photos de stock : Unsplash.</small></footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const menu=[["Cafés","Espresso","3,25 $","Court et chocolaté"],["Cafés","Allongé","3,75 $",""],["Cafés","Latté","5,25 $","Chaud ou glacé"],["Cafés","Latté érable","6,00 $","Sirop du Québec"],["Autres boissons","Chai maison","5,50 $",""],["Autres boissons","Limonade à la lavande","5,00 $",""],["Autres boissons","Chocolat chaud","5,25 $","Chocolat noir"],["Boulangerie","Croissant au beurre","4,00 $",""],["Boulangerie","Brioche à la cannelle","5,00 $",""],["Boulangerie","Biscuit avoine et chocolat","3,50 $",""],["Lunch","Bagel saumon fumé","12,50 $","Bagel de Montréal, câpres, fromage à la crème"],["Lunch","Grilled cheese au cheddar","11,00 $","Pommes et oignons caramélisés"],["Lunch","Soupe du jour","8,00 $","Avec pain"]];
